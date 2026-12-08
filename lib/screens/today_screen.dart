@@ -5,7 +5,11 @@ import '../content.dart';
 import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/avatar.dart';
 import '../widgets/effects.dart';
+import '../widgets/emblems.dart';
+import '../widgets/motion.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 import 'challenges_screen.dart';
 import 'chests_screen.dart';
@@ -61,23 +65,50 @@ class TodayScreen extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 100),
-        children: [
+        children: appearAll([
+          // ── Sahne başlığı ──
+          SceneHeader(
+            scene: Scene.sky,
+            height: 200,
+            child: Stack(
+              children: [
+                Positioned(
+                  right: 6,
+                  bottom: 4,
+                  child: WarriorAvatar(rank: g.rank, size: 112),
+                ),
+                Positioned(
+                  left: 14,
+                  top: 12,
+                  child: _Streak(g.liveStreak),
+                ),
+                Positioned(
+                  left: 14,
+                  right: 130,
+                  bottom: 14,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(day > GameState.programLength ? 'GÜN $day' : 'GÜN $day',
+                          style: Sys.display(Sys.text, 38)),
+                      if (day <= GameState.programLength)
+                        Text('/ ${GameState.programLength} · ${GameState.programLength - day} gün kaldı',
+                            style: TextStyle(color: Sys.accent, fontSize: 12, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 6),
+                      SysBar(value: day / GameState.programLength, height: 4),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           // ── Gün başlığı ──
           SystemPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(day > GameState.programLength ? 'GÜN $day' : 'GÜN $day / ${GameState.programLength}',
-                        style: Sys.header(null, 22)),
-                    const Spacer(),
-                    _Streak(g.liveStreak),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                SysBar(value: day / GameState.programLength, height: 5),
-                const SizedBox(height: 12),
                 TypewriterText(greet, style: TextStyle(color: Sys.accent, fontSize: 12, letterSpacing: 0.5)),
                 const SizedBox(height: 6),
                 Text('“$line”',
@@ -265,7 +296,7 @@ class TodayScreen extends StatelessWidget {
               ],
             ),
           ),
-        ],
+        ]),
       ),
     );
   }
@@ -537,7 +568,9 @@ class _QuestTileState extends State<QuestTile> {
                     ? const Icon(Icons.check, size: 19, color: Sys.green)
                     : (q.counted ? Icon(Icons.add, size: 17, color: c) : null),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
+              QuestEmblem(category: q.category, area: q.area, size: 34, done: done),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

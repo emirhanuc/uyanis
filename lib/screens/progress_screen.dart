@@ -5,7 +5,9 @@ import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/charts.dart';
+import '../widgets/avatar.dart';
 import '../widgets/effects.dart';
+import '../widgets/motion.dart';
 import '../widgets/system_widgets.dart';
 import 'life_screen.dart';
 import 'profile_flow.dart';
@@ -66,7 +68,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       ],
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 30),
-        children: [
+        children: appearAll([
           if (g.profile == null)
             PulseGlow(
               color: Sys.accent,
@@ -88,10 +90,22 @@ class _ProgressScreenState extends State<ProgressScreen> {
               ),
             ),
           const SizedBox(height: 6),
-          Center(
-            child: Text('${p.name}\'ın 66 günlük gelişimi',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Sys.text, fontSize: 22, fontWeight: FontWeight.w900, height: 1.2)),
+          Row(
+            children: [
+              WarriorAvatar(rank: g.rank, size: 78),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${p.name}\'ın', style: const TextStyle(color: Sys.textDim, fontSize: 14)),
+                    Text('66 GÜNLÜK GELİŞİMİ', style: Sys.display(Sys.text, 26)),
+                    Text('Seviye ${g.level} · ${g.rank.hunterName}',
+                        style: TextStyle(color: g.rank.color, fontSize: 12, fontWeight: FontWeight.w700)),
+                  ],
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 6),
           const Text(
@@ -262,7 +276,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
               ),
             ],
           ),
-        ],
+        ]),
       ),
     );
   }

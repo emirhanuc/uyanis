@@ -9,6 +9,7 @@ import '../models.dart';
 import '../theme.dart';
 import '../widgets/charts.dart';
 import '../widgets/effects.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 
 /// Sistemin seni tanıdığı akış: sorular → analiz → kişisel program özeti.
@@ -503,7 +504,7 @@ class _ProfileFlowState extends State<ProfileFlow> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  LightRays(color: Sys.accent, size: 230),
+                  ClipRRect(borderRadius: BorderRadius.circular(14), child: const SizedBox(width: 300, height: 150, child: SceneView(Scene.gate))),
                   Icon(Icons.priority_high_rounded, color: Sys.accent, size: 64, shadows: Sys.glow(Sys.accent, 18)),
                 ],
               ),
@@ -811,7 +812,7 @@ class _AnalysisState extends State<_Analysis> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  LightRays(color: Sys.accent, size: 240),
+                  ClipRRect(borderRadius: BorderRadius.circular(14), child: const SizedBox(width: 300, height: 170, child: SceneView(Scene.gate))),
                   SizedBox(
                     width: 110,
                     height: 110,

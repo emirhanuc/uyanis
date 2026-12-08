@@ -2,6 +2,25 @@
 
 Kişisel, oyunlaştırılmış 66 günlük alışkanlık sistemi. "Sistem" penceresi estetiği, görevler, XP, seviye, rütbe, statlar, boss savaşları, odak zindanı, ceza modu.
 
+## v4: Görsel güncelleme
+
+- **Evrilen savaşçı avatarı:** Animasyonlu, kodla çizilmiş bir figür. Rütbe atladıkça değişiyor: E kapüşonlu silüet → D omuzluk → C kılıç → B pelerin ve parlayan gözler → A enerji kanatları ve alev aurası → S taç ve altın kılıç. Durum ekranındaki "Görünüm evrimi" şeridinde kilitli formlar "?" olarak duruyor.
+- **Animasyonlu sahneler:**
+  - Gökyüzü: saate göre şafak, gündüz, akşam ya da gece; güneş/ay, yıldızlar, bulutlar, dağ katmanları
+  - Kapı/portal: dönen halkalar ve içe çekilen parçacıklar
+  - Zindan: kemerler ve titreyen meşaleler
+  - Boss arenası: kızıl ay, nefes alan boss silüeti, kıvılcımlar
+  - Kale: kuleler ve dalgalanan bayrak
+- **Amblemler:** altıgen alan amblemleri, kategori renginde görev rozetleri
+- **Animasyonlar:**
+  - sinematik açılış (kapı + "UYANIŞ" yazısı)
+  - özel sayfa geçişleri, sekme geçişlerinde yumuşak belirme
+  - panellerin sırayla belirmesi
+  - boss hasar alınca sarsılma ve uçan hasar sayısı
+  - seviye atlama ekranında avatar
+- **Fontlar:** Rajdhani (başlıklar, sistem havası), Exo 2 (metinler)
+- Pil için: görünmeyen sekmelerdeki animasyonlar duraklatılıyor
+
 ## v3: Sistem seni tanıyor
 
 - **Tanışma akışı:** 11 soru soruyor: durumun (öğrenci/çalışan, üniversite, bölüm), odak alanların, 6 alanda kendine verdiğin puan, uyku, spor, ekran süresi, en büyük düşmanların, ayırabildiğin zaman ve tempo, yaklaşan sınavın, nedenin ve değerlerin. Ardından animasyonlu bir **analiz** ekranı geliyor.

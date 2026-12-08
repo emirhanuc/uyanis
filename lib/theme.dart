@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'widgets/motion.dart';
 
 /// Açılabilir renk temaları.
 class ThemeDef {
@@ -53,12 +56,25 @@ class Sys {
 
   static TextStyle header([Color? c, double size = 15]) {
     final col = c ?? accent;
-    return TextStyle(
+    return GoogleFonts.rajdhani(
+      color: col,
+      fontSize: size * 1.1,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 2.6,
+      shadows: glow(col, 8),
+    );
+  }
+
+  /// Büyük, sinematik başlık yazısı
+  static TextStyle display([Color? c, double size = 28]) {
+    final col = c ?? text;
+    return GoogleFonts.rajdhani(
       color: col,
       fontSize: size,
-      fontWeight: FontWeight.w800,
-      letterSpacing: 3,
-      shadows: glow(col, 8),
+      fontWeight: FontWeight.w700,
+      height: 1.05,
+      letterSpacing: 1.5,
+      shadows: glow(c ?? accent, 10),
     );
   }
 
@@ -66,6 +82,15 @@ class Sys {
     final a = accent;
     final base = ThemeData.dark(useMaterial3: true);
     return base.copyWith(
+      textTheme: GoogleFonts.exo2TextTheme(base.textTheme),
+      pageTransitionsTheme: const PageTransitionsTheme(builders: {
+        TargetPlatform.android: SysPageTransitionsBuilder(),
+        TargetPlatform.iOS: SysPageTransitionsBuilder(),
+        TargetPlatform.macOS: SysPageTransitionsBuilder(),
+        TargetPlatform.windows: SysPageTransitionsBuilder(),
+        TargetPlatform.linux: SysPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: SysPageTransitionsBuilder(),
+      }),
       scaffoldBackgroundColor: bg,
       colorScheme: ColorScheme.dark(primary: a, secondary: a, surface: panel, error: red),
       appBarTheme: AppBarTheme(

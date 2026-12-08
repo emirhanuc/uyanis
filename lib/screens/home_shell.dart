@@ -7,6 +7,7 @@ import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
+import '../widgets/motion.dart';
 import '../widgets/system_widgets.dart';
 import 'battle_screen.dart';
 import 'life_screen.dart';
@@ -89,7 +90,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       body: Stack(
         children: [
           const Positioned.fill(child: SysBackground()),
-          IndexedStack(
+          FadeIndexedStack(
             index: _index,
             children: const [
               TodayScreen(),

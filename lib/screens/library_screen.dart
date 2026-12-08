@@ -6,6 +6,7 @@ import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
+import '../widgets/emblems.dart';
 import '../widgets/system_widgets.dart';
 
 /// Hazır görev kütüphanesi — tek dokunuşla ekle.
@@ -94,7 +95,7 @@ class _LibRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
       child: Row(
         children: [
-          RankBadge(l.rank, size: 26),
+          QuestEmblem(category: l.cat, area: l.area, size: 36),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -104,6 +105,8 @@ class _LibRow extends StatelessWidget {
                     style: const TextStyle(color: Sys.text, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Row(children: [
+                  RankBadge(l.rank, size: 18),
+                  const SizedBox(width: 6),
                   StatChip(l.stat, text: '${l.stat.code} +${l.rank.statGain}'),
                   const SizedBox(width: 6),
                   Text('+${l.rank.xp} XP', style: TextStyle(color: l.rank.color, fontSize: 11, fontWeight: FontWeight.w800)),

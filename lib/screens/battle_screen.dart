@@ -8,6 +8,8 @@ import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
+import '../widgets/motion.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 
 class BattleScreen extends StatefulWidget {
@@ -43,7 +45,7 @@ class _BattleScreenState extends State<BattleScreen> {
               ],
             ),
           ),
-          Expanded(child: IndexedStack(index: _tab, children: const [BossView(), DungeonView()])),
+          Expanded(child: FadeIndexedStack(index: _tab, children: const [BossView(), DungeonView()])),
         ],
       ),
     );
@@ -98,12 +100,14 @@ class BossView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
       child: Column(
         children: [
-          SizedBox(
-            height: 110,
-            child: Stack(alignment: Alignment.center, children: [
-              const LightRays(color: Sys.red, size: 180),
-              Icon(Icons.help_outline, color: Sys.red, size: 54, shadows: Sys.glow(Sys.red, 16)),
-            ]),
+          SceneHeader(
+            scene: Scene.arena,
+            tint: Sys.red,
+            height: 170,
+            child: Align(
+              alignment: const Alignment(0, 0.75),
+              child: Text('ARENA BOŞ', style: Sys.display(Sys.red, 22)),
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
@@ -142,28 +146,37 @@ class _ActiveBoss extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 170,
+          HitShake(
+            trigger: b.hp,
+            child: SceneHeader(
+            scene: Scene.arena,
+            tint: c,
+            height: 200,
             child: Stack(
               alignment: Alignment.center,
               children: [
-                LightRays(color: c, size: 240),
-                PulseGlow(
+                Positioned(right: 12, top: 10, child: _DamageFloat(hp: b.hp)),
+                Positioned(
+                  left: 12,
+                  top: 10,
+                  child: PulseGlow(
                   color: c,
                   radius: 80,
                   child: Container(
-                    width: 112,
-                    height: 112,
+                    width: 52,
+                    height: 52,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Sys.bg.withAlpha(200),
                       border: Border.all(color: c, width: 2),
                     ),
-                    child: Icon(kind.icon, size: 62, color: c, shadows: Sys.glow(c, 18)),
+                    child: Icon(kind.icon, size: 30, color: c, shadows: Sys.glow(c, 18)),
+                  ),
                   ),
                 ),
               ],
             ),
+          ),
           ),
           Text(b.name.toUpperCase(), textAlign: TextAlign.center, style: Sys.header(c, 22)),
           const SizedBox(height: 2),
@@ -412,6 +425,15 @@ class _DungeonViewState extends State<DungeonView> {
     final mult = (g.has('focus_m') ? 1.5 : 1.0) * g.xpMultiplier;
     return Column(
       children: [
+        SceneHeader(
+          scene: Scene.dungeon,
+          height: 170,
+          tint: const Color(0xFFFF9A40),
+          child: Align(
+            alignment: const Alignment(-0.9, 0.85),
+            child: Text('ZİNDAN', style: Sys.display(Sys.text, 30)),
+          ),
+        ),
         SystemPanel(
           title: 'Zindan kapısı',
           icon: Icons.door_front_door_outlined,
@@ -518,6 +540,53 @@ class _DungeonViewState extends State<DungeonView> {
           }),
         ],
       ),
+    );
+  }
+}
+
+
+/// Boss hasar alınca uçan "-X" yazısı
+class _DamageFloat extends StatefulWidget {
+  final int hp;
+  const _DamageFloat({required this.hp});
+
+  @override
+  State<_DamageFloat> createState() => _DamageFloatState();
+}
+
+class _DamageFloatState extends State<_DamageFloat> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  int _dmg = 0;
+
+  @override
+  void didUpdateWidget(covariant _DamageFloat old) {
+    super.didUpdateWidget(old);
+    if (widget.hp < old.hp) {
+      _dmg = old.hp - widget.hp;
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, __) {
+        if (_c.value == 0 || _c.value == 1 || _dmg == 0) return const SizedBox.shrink();
+        return Transform.translate(
+          offset: Offset(0, -30 * _c.value),
+          child: Opacity(
+            opacity: (1 - _c.value).clamp(0.0, 1.0).toDouble(),
+            child: Text('-$_dmg', style: Sys.display(Sys.gold, 30)),
+          ),
+        );
+      },
     );
   }
 }

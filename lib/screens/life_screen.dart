@@ -7,6 +7,9 @@ import '../models.dart';
 import '../theme.dart';
 import '../widgets/charts.dart';
 import '../widgets/effects.dart';
+import '../widgets/emblems.dart';
+import '../widgets/motion.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 import 'goals_screen.dart';
 import 'library_screen.dart';
@@ -30,11 +33,22 @@ class LifeScreen extends StatelessWidget {
       title: 'HAYAT',
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 30),
-        children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(4, 0, 4, 8),
-            child: Text('Hayatının her cephesi tek bir yerde. Bir alana dokun, derinine in.',
-                style: TextStyle(color: Sys.textDim, fontSize: 13)),
+        children: appearAll([
+          SceneHeader(
+            scene: Scene.citadel,
+            height: 150,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('KALEN', style: Sys.display(Sys.text, 30)),
+                  const Text('Hayatının her cephesi burada. Bir alana dokun, derinine in.',
+                      style: TextStyle(color: Sys.text, fontSize: 12.5)),
+                ],
+              ),
+            ),
           ),
           GridView.count(
             crossAxisCount: 2,
@@ -73,7 +87,7 @@ class LifeScreen extends StatelessWidget {
               ],
             ),
           ),
-        ],
+        ]),
       ),
     );
   }
@@ -139,8 +153,8 @@ class _AreaCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(a.icon, color: c, size: 22, shadows: Sys.glow(c, 8)),
-                const SizedBox(width: 6),
+                AreaEmblem(a, size: 30),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(a.label.toUpperCase(),
                       style: TextStyle(color: c, fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1.5)),
@@ -204,7 +218,7 @@ class AreaScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(area.icon, color: c, size: 36, shadows: Sys.glow(c, 12)),
+                    AreaEmblem(area, size: 56),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

@@ -4,7 +4,10 @@ import 'package:provider/provider.dart';
 import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/avatar.dart';
 import '../widgets/effects.dart';
+import '../widgets/motion.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 import 'settings_screen.dart';
 
@@ -33,7 +36,49 @@ class StatusScreen extends StatelessWidget {
       ],
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 30),
-        children: [
+        children: appearAll([
+          SceneHeader(
+            scene: Scene.gate,
+            height: 290,
+            tint: rank.index >= 5 ? Sys.gold : null,
+            child: Stack(
+              children: [
+                Align(
+                  alignment: const Alignment(0, 0.1),
+                  child: WarriorAvatar(rank: rank, size: 200),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 12,
+                  child: Column(
+                    children: [
+                      Text(p.name.toUpperCase(), style: Sys.display(Sys.text, 26)),
+                      Text(activeTitle != null ? '「${activeTitle.name}」' : rank.hunterName,
+                          style: TextStyle(color: activeTitle != null ? Sys.gold : rank.color, fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SystemPanel(
+            title: 'Görünüm evrimi',
+            icon: Icons.auto_awesome,
+            child: Column(
+              children: [
+                RankEvolution(current: rank),
+                const SizedBox(height: 8),
+                Text(
+                  nextRank > 0
+                      ? 'Bir sonraki form Seviye $nextRank\'de açılır. Ne olacağını görmek için savaşmaya devam et.'
+                      : 'Son forma ulaştın. Hükümdar.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Sys.textDim, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
           SystemPanel(
             title: 'Durum penceresi',
             icon: Icons.person,
@@ -198,7 +243,7 @@ class StatusScreen extends StatelessWidget {
               ],
             ),
           ),
-        ],
+        ]),
       ),
     );
   }

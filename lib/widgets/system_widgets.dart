@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../theme.dart';
+import 'avatar.dart';
 import 'effects.dart';
 
 /// Parlayan "sistem penceresi" paneli.
@@ -487,6 +488,7 @@ class _LevelUpViewState extends State<_LevelUpView> {
                     alignment: Alignment.center,
                     children: [
                       const LightRays(color: Sys.gold, size: 330),
+                      Opacity(opacity: 0.35, child: WarriorAvatar(rank: rankForLevel(lvl), size: 170)),
                       TweenAnimationBuilder<double>(
                         tween: Tween(begin: 2.2, end: 1.0),
                         duration: const Duration(milliseconds: 700),

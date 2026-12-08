@@ -5,6 +5,7 @@ import '../content.dart';
 import '../game_state.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 
 class LoreScreen extends StatelessWidget {
@@ -19,6 +20,7 @@ class LoreScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 30),
         children: [
+          const SceneHeader(scene: Scene.gate, tint: Sys.purple, height: 130),
           const Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
             child: Text(
@@ -104,6 +106,7 @@ class _LoreReaderState extends State<LoreReader> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
         children: [
+          const SceneHeader(scene: Scene.gate, tint: Sys.purple, height: 150),
           SystemPanel(
             color: Sys.purple,
             padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),

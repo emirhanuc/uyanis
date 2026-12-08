@@ -5,6 +5,7 @@ import '../content.dart';
 import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/emblems.dart';
 import '../widgets/system_widgets.dart';
 import 'library_screen.dart';
 
@@ -63,7 +64,7 @@ class QuestsScreen extends StatelessWidget {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => QuestEditorScreen(quest: q))),
                 child: Row(
                   children: [
-                    RankBadge(q.rank),
+                    QuestEmblem(category: q.category, area: q.area, size: 38),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -77,6 +78,7 @@ class QuestsScreen extends StatelessWidget {
                             runSpacing: 4,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
+                              RankBadge(q.rank, size: 18),
                               StatChip(q.stat),
                               Text(daysLabel(q.weekdays), style: const TextStyle(color: Sys.textDim, fontSize: 11)),
                               if (q.mandatory) const Tag('ZORUNLU', Sys.red),

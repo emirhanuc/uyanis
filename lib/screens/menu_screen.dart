@@ -6,6 +6,7 @@ import '../game_state.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
+import '../widgets/scenes.dart';
 import '../widgets/system_widgets.dart';
 import 'challenges_screen.dart';
 import 'goals_screen.dart';
@@ -80,6 +81,14 @@ class MenuScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 4, 14, 30),
         children: [
+          SceneHeader(
+            scene: Scene.gate,
+            height: 130,
+            child: Align(
+              alignment: const Alignment(-0.9, 0.85),
+              child: Text('SİSTEM', style: Sys.display(Sys.text, 30)),
+            ),
+          ),
           if (teasers.isNotEmpty)
             SystemPanel(
               title: 'Yaklaşan kilitler',
