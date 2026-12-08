@@ -865,7 +865,7 @@ class GameState extends ChangeNotifier {
           ? 'Dün zorunlu görevler tamamlanmadı.\nSeri sıfırlandı.'
           : '$failedDays gün görevler tamamlanmadı.\nSeri sıfırlandı.';
       if (p.hardMode) {
-        final loss = _penaltyXp() * min(failedDays, 3) + extraLoss;
+        final loss = _penaltyXp() * min<int>(failedDays, 3) + extraLoss;
         _gainXp(-loss, hitBoss: false);
         p.penaltyDate = dateKey(t);
         text += '\n\nZOR MOD: -$loss XP\nBugün CEZA GÖREVİ aktif.';
@@ -1587,7 +1587,7 @@ class GameState extends ChangeNotifier {
       for (final l in questLibrary) {
         if (l.area == a && !hasQuestTitled(l.title) && !cands.contains(l)) cands.add(l);
       }
-      if (cands.isNotEmpty) return (area: a, quest: cands[seed % min(cands.length, 6)]);
+      if (cands.isNotEmpty) return (area: a, quest: cands[seed % min<int>(cands.length, 6)]);
     }
     return null;
   }
@@ -1773,7 +1773,7 @@ class GameState extends ChangeNotifier {
     workouts.add(Workout(todayKey, type, minutes));
     final cardio = const ['Koşu', 'Yürüyüş', 'Bisiklet', 'Yüzme', 'Futbol / basketbol'].contains(type);
     final s = cardio ? Stat.vit : Stat.str;
-    player!.stats[s] = stat(s) + max(1, minutes ~/ 20);
+    player!.stats[s] = stat(s) + max<int>(1, minutes ~/ 20);
     todayLog.bump('area:body');
     todayLog.bump('workout', minutes);
     final xp = (minutes * xpMultiplier).round();

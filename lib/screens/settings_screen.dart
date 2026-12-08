@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../game_state.dart';
+import '../models.dart';
 import '../theme.dart';
 import '../widgets/system_widgets.dart';
 import 'profile_flow.dart';
